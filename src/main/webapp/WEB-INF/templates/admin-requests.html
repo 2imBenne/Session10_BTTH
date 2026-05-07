@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Quản lý Yêu cầu Mượn')}"></head>
+<body class="bg-gray-50 flex flex-col min-h-screen">
+
+    <div th:replace="~{layout :: navbar}"></div>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 py-10 w-full">
+        
+        <div class="mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 flex items-center">
+                <i class="fa-solid fa-clipboard-list mr-3 text-primary"></i> Danh sách Yêu cầu Mượn
+            </h2>
+            <p class="text-gray-500 mt-2 text-sm">Xem và quản lý các yêu cầu mượn thiết bị, sử dụng phòng Lab từ sinh viên.</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">ID</th>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Sinh viên</th>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Liên hệ</th>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Thiết bị / Phòng</th>
+                            <th scope="col" class="px-6 py-4 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">SL</th>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Thời gian mượn</th>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Lý do</th>
+                            <th scope="col" class="px-6 py-4 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr th:each="req : ${requests}" class="hover:bg-gray-50 transition-colors">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${req.id}">1</td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-bold text-gray-900" th:text="${req.studentName}">Tên SV</div>
+                                <div class="text-xs text-gray-500" th:text="${req.studentId}">Mã SV</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                <a th:href="'mailto:' + ${req.email}" class="text-indigo-600 hover:underline" th:text="${req.email}">email@fpt.edu.vn</a>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-800" th:text="${equipmentNames[req.equipmentId]}">
+                                Thiết bị
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center font-bold" th:text="${req.quantity}">1</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                <div class="flex items-center"><i class="fa-solid fa-arrow-right-to-bracket text-green-500 w-4 mr-1"></i> <span th:text="${req.receiveDate}">2026-05-10</span></div>
+                                <div class="flex items-center mt-1"><i class="fa-solid fa-arrow-right-from-bracket text-red-500 w-4 mr-1"></i> <span th:text="${req.returnDate}">2026-05-12</span></div>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-500 max-w-xs truncate" th:title="${req.reason}" th:text="${req.reason}">
+                                Lý do...
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                <button class="bg-green-100 text-green-700 hover:bg-green-200 px-3 py-1 rounded text-xs mr-2 transition-colors">Duyệt</button>
+                                <button class="bg-red-100 text-red-700 hover:bg-red-200 px-3 py-1 rounded text-xs transition-colors">Từ chối</button>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(requests)}">
+                            <td colspan="8" class="px-6 py-12 text-center text-gray-500">
+                                <i class="fa-solid fa-inbox text-4xl text-gray-300 mb-3 block"></i>
+                                Chưa có yêu cầu mượn nào.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <div th:replace="~{layout :: footer}"></div>
+    
+</body>
+</html>

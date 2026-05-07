@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Danh mục Thiết bị & Phòng Lab')}"></head>
+<body class="bg-gray-50 flex flex-col min-h-screen">
+
+    <div th:replace="~{layout :: navbar}"></div>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+        <!-- Hero Section -->
+        <div class="bg-gradient-to-r from-primary to-indigo-600 rounded-2xl p-8 mb-10 text-white shadow-xl relative overflow-hidden">
+            <div class="relative z-10">
+                <h1 class="text-4xl font-extrabold mb-4 tracking-tight">Cổng thông tin mượn trả thiết bị IT</h1>
+                <p class="text-lg opacity-90 max-w-2xl">Đăng ký mượn thiết bị phần cứng hoặc sử dụng phòng Lab ngoài giờ. Quản lý trực tuyến, duyệt nhanh chóng.</p>
+            </div>
+            <div class="absolute right-0 top-0 -mt-10 -mr-10 opacity-20">
+                <i class="fa-solid fa-microchip text-9xl"></i>
+            </div>
+        </div>
+
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center border-b pb-2">
+            <i class="fa-solid fa-list-ul mr-3 text-primary"></i> Danh sách hiện có
+        </h2>
+
+        <!-- Equipment Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div th:each="eq : ${equipments}" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 group flex flex-col">
+                <div class="relative h-48 overflow-hidden">
+                    <img th:src="${eq.imageUrl}" alt="Equipment Image" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-gray-700 shadow-sm"
+                         th:text="${eq.type == 'LAB' ? 'PHÒNG LAB' : 'THIẾT BỊ'}">
+                        LOẠI
+                    </div>
+                </div>
+                <div class="p-6 flex-grow flex flex-col">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2" th:text="${eq.name}">Tên thiết bị</h3>
+                    <p class="text-gray-500 text-sm mb-4 flex-grow">
+                        <i class="fa-solid fa-box-open mr-2 text-primary"></i>Số lượng còn lại: 
+                        <span class="font-bold text-gray-800" th:text="${eq.availableQuantity}">0</span>
+                    </p>
+                    
+                    <a th:href="@{/borrow/{id}(id=${eq.id})}" th:if="${eq.availableQuantity > 0}"
+                       class="mt-auto block w-full text-center bg-primary hover:bg-indigo-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors">
+                        <i class="fa-regular fa-calendar-check mr-2"></i>Đăng ký mượn
+                    </a>
+                    <button th:unless="${eq.availableQuantity > 0}" disabled
+                            class="mt-auto block w-full text-center bg-gray-300 text-gray-500 font-medium py-2.5 px-4 rounded-lg cursor-not-allowed">
+                        <i class="fa-solid fa-ban mr-2"></i>Hết hàng
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${#lists.isEmpty(equipments)}" class="text-center py-12 bg-white rounded-xl shadow-sm border border-gray-200">
+            <i class="fa-solid fa-folder-open text-5xl text-gray-300 mb-4"></i>
+            <p class="text-gray-500 text-lg">Hiện tại không có thiết bị hoặc phòng lab nào.</p>
+        </div>
+
+    </main>
+
+    <div th:replace="~{layout :: footer}"></div>
+    <div th:replace="~{layout :: alerts}"></div>
+
+</body>
+</html>
